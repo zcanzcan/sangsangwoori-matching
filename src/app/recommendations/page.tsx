@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import RecommendationsClient from "./_components/RecommendationsClient";
 
 export default function RecommendationsPage() {
   return (
@@ -12,11 +14,15 @@ export default function RecommendationsPage() {
         규칙 기반 점수가 높은 순서로 추천 일자리를 보여 드립니다.
       </p>
 
-      <section className="mt-10 rounded-2xl border-2 border-dashed border-neutral-300 px-6 py-16 text-center">
-        <p className="text-lg text-neutral-500">
-          추천 목록이 여기에 표시됩니다 (다음 단계에서 구현).
-        </p>
-      </section>
+      <Suspense
+        fallback={
+          <div className="mt-10 rounded-2xl border-2 border-dashed border-neutral-300 px-6 py-16 text-center text-lg text-neutral-500">
+            불러오는 중...
+          </div>
+        }
+      >
+        <RecommendationsClient />
+      </Suspense>
     </main>
   );
 }
